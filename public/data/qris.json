@@ -1,0 +1,9 @@
+{
+  "merchantName": "Cemal Cemil",
+  "merchantCity": "JAKARTA PUSAT",
+  "nmid": "ID1026630050973",
+  "provider": "GoPay Merchant (QRIS Nasional)",
+  "staticQrisImage": "./images/qris/qris-cemal-cemil.png",
+  "staticQrisString": "00020101021126610014COM.GO-JEK.WWW01189360091435477744140210G5477744140303UMI51440014ID.CO.QRIS.WWW0215ID10266300509730303UMI5204581253033605802ID5911Cemal Cemil6013JAKARTA PUSAT61051071062070703A016304F0E4",
+  "note": "Scan menggunakan GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BNI, BRI, atau aplikasi mobile banking lain yang mendukung QRIS."
+}

@@ -1,0 +1,84 @@
+{
+  "storeName": "Cemal Cemil",
+  "tagline": "Snack ringan, minuman saset, dan mie seduh siap temani santaimu.",
+  "updatedAt": "2026-11-30",
+  "categories": [
+    {
+      "id": "snack",
+      "name": "Snack Ringan",
+      "description": "Cemilan praktis buat teman kerja, santai, atau lembur."
+    },
+    {
+      "id": "minuman",
+      "name": "Minuman Saset",
+      "description": "Kopi saset siap seduh panas atau dingin."
+    },
+    {
+      "id": "mie",
+      "name": "Mie Seduh",
+      "description": "Popmie dan Sedaap Cup hangat siap seduh."
+    }
+  ],
+  "items": [
+    {
+      "id": "snack-pack",
+      "name": "Snack Pack",
+      "category": "snack",
+      "price": 12000,
+      "unit": "1 pack",
+      "description": "Paket snack ringan pilihan buat ngemil santai.",
+      "image": "./images/menu/snack-keripik.svg",
+      "bestSeller": true,
+      "promoLabel": "Favorit",
+      "available": true
+    },
+    {
+      "id": "mie-popmie",
+      "name": "Popmie",
+      "category": "mie",
+      "price": 7000,
+      "unit": "1 cup (seduh)",
+      "description": "Mie instan cup hangat siap seduh.",
+      "image": "./images/menu/mie-popmie.svg",
+      "bestSeller": true,
+      "promoLabel": "Best Seller",
+      "available": true
+    },
+    {
+      "id": "mie-sedaap-cup",
+      "name": "Sedaap Cup",
+      "category": "mie",
+      "price": 7500,
+      "unit": "1 cup (seduh)",
+      "description": "Mie Sedaap cup praktis siap seduh.",
+      "image": "./images/menu/mie-sedaap.svg",
+      "bestSeller": true,
+      "promoLabel": "",
+      "available": true
+    },
+    {
+      "id": "minuman-kopi-kapal-api",
+      "name": "Kopi Kapal Api",
+      "category": "minuman",
+      "price": 4000,
+      "unit": "1 saset (seduh)",
+      "description": "Kopi hitam saset hangat siap seduh.",
+      "image": "./images/menu/minuman-kopi.svg",
+      "bestSeller": false,
+      "promoLabel": "",
+      "available": true
+    },
+    {
+      "id": "minuman-kopi-indocafe",
+      "name": "Kopi Indocafe",
+      "category": "minuman",
+      "price": 4000,
+      "unit": "1 saset (seduh)",
+      "description": "Kopi saset Indocafe praktis siap seduh panas atau dingin.",
+      "image": "./images/menu/minuman-kopi.svg",
+      "bestSeller": true,
+      "promoLabel": "",
+      "available": true
+    }
+  ]
+}

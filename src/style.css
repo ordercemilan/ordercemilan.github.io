@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cocoa: #4B2810;
+  --color-cocoa-soft: #6E472B;
+  --color-leaf: #4C9A38;
+  --color-leaf-deep: #3B7D2A;
+  --color-leaf-dark: #2F6621;
+  --color-gold: #F5C742;
+  --color-gold-soft: #FDF3CE;
+  --color-cream: #FFFDF7;
+  --color-cream-warm: #FAF3E3;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-cocoa);
+    background-color: var(--color-cream);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cocoa);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Cemal Cemil crisp cocoa outline card feel */
+.cemil-card {
+  background-color: #FFFFFF;
+  border: 2px solid #E8DEC8;
+  border-radius: 1rem;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cemil-card:hover {
+  border-color: var(--color-cocoa);
+}
+
+.cemil-stamp {
+  border: 2px solid var(--color-cocoa);
+  box-shadow: 3px 3px 0 0 var(--color-cocoa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
