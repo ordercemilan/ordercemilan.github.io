@@ -69,10 +69,10 @@ function isActive(name) {
 
     <!-- Top Header -->
     <header class="sticky top-0 z-40 border-b-2 border-[#4B2810] bg-[#3B7D2A] text-white">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+      <div class="mx-auto flex max-w-5xl items-center justify-center gap-4 px-4 py-2.5 sm:px-6 md:justify-between">
         <RouterLink
           to="/"
-          class="flex min-h-[44px] items-center gap-2.5 rounded-xl pr-2 transition-opacity hover:opacity-95"
+          class="flex min-h-[44px] items-center gap-2.5 rounded-xl transition-opacity hover:opacity-95 md:pr-2"
         >
           <img
             src="/images/logo/cemal-cemil-logo-128.png"

@@ -356,8 +356,8 @@ function finishOrderPayment() {
           </div>
         </div>
 
-        <!-- Manual Nominal Input -->
-        <div>
+        <!-- Manual Nominal Input (hidden when paying from active cart total) -->
+        <div v-if="!(useOrderAmount && totalPrice > 0)">
           <label for="input-nominal" class="block text-sm font-bold text-[#4B2810]">
             Nominal Pembayaran (Rp)
           </label>
@@ -366,10 +366,8 @@ function finishOrderPayment() {
             v-model="manualAmount"
             type="text"
             inputmode="numeric"
-            :disabled="useOrderAmount && totalPrice > 0"
             placeholder="Contoh: 15000"
-            class="tabular-nums mt-1.5 min-h-[48px] w-full rounded-xl border-2 border-[#4B2810] bg-[#FFFDF7] px-4 text-lg font-extrabold text-[#4B2810] disabled:border-[#D7CBB4] disabled:bg-[#F4EFE4] disabled:text-[#6E472B]"
-            @input="useOrderAmount = false"
+            class="tabular-nums mt-1.5 min-h-[48px] w-full rounded-xl border-2 border-[#4B2810] bg-[#FFFDF7] px-4 text-lg font-extrabold text-[#4B2810]"
           />
 
           <div class="mt-2.5 flex flex-wrap gap-2">
