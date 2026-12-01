@@ -12,7 +12,7 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
-      meta: { title: 'Cemal Cemil | Menu Jajanan, Order & Bayar QRIS' },
+      meta: { title: 'Beranda | Cemal Cemil' },
     },
     {
       path: '/menu',
@@ -21,16 +21,16 @@ const router = createRouter({
       meta: { title: 'Daftar Menu | Cemal Cemil' },
     },
     {
+      path: '/order',
+      name: 'order',
+      component: OrderView,
+      meta: { title: 'Keranjang | Cemal Cemil' },
+    },
+    {
       path: '/pre-order',
       name: 'pre-order',
       component: PreOrderView,
       meta: { title: 'Pre-Order | Cemal Cemil' },
-    },
-    {
-      path: '/order',
-      name: 'order',
-      component: OrderView,
-      meta: { title: 'Order Pesanan | Cemal Cemil' },
     },
     {
       path: '/qris',

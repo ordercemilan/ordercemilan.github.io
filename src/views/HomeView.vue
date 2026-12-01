@@ -26,47 +26,37 @@ const bestSellers = computed(() => {
   <div class="space-y-10 sm:space-y-14">
     <!-- Hero Section -->
     <section
-      class="cemil-stamp overflow-hidden rounded-2xl bg-[#FAF3E3] px-5 py-7 sm:px-8 sm:py-10"
+      class="cemil-stamp relative overflow-hidden rounded-2xl bg-[#FAF3E3] px-5 py-6 sm:px-8 sm:py-9"
     >
-      <div class="grid items-center gap-6 md:grid-cols-[1.25fr_0.75fr] md:gap-8">
-        <div>
-          <h1 class="font-display text-3xl font-bold leading-tight text-[#4B2810] sm:text-4xl">
-            Snack ringan, minuman saset, dan mie seduh siap temani santaimu.
-          </h1>
-          <p class="mt-3 max-w-xl text-base leading-relaxed text-[#5E3B22]">
-            Pilihan snack ringan, kopi saset, Popmie, dan Sedaap Cup yang praktis. Cek daftar menu
-            yang tersedia, pilih pesananmu, lalu bayar pas pakai QRIS dinamis.
-          </p>
+      <!-- Decorative Logo Background Overlay -->
+      <img
+        src="/images/logo/cemal-cemil-logo.png"
+        srcset="/images/logo/cemal-cemil-logo-192.png 192w, /images/logo/cemal-cemil-logo.png 512w"
+        sizes="(max-width: 640px) 220px, 300px"
+        alt=""
+        aria-hidden="true"
+        width="280"
+        height="280"
+        fetchpriority="high"
+        class="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 select-none object-contain opacity-[0.14] sm:-bottom-10 sm:-right-6 sm:h-68 sm:w-68 sm:opacity-[0.18]"
+      />
 
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <RouterLink
-              to="/menu"
-              class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-6 text-base font-bold text-white transition-colors hover:bg-[#2F6621]"
-            >
-              Pesan Sekarang
-            </RouterLink>
-            <RouterLink
-              to="/qris"
-              class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#FFFDF7] px-5 text-base font-bold text-[#4B2810] transition-colors hover:bg-[#F5C742]"
-            >
-              Bayar QRIS
-            </RouterLink>
-          </div>
-        </div>
+      <div class="relative z-10 max-w-xl">
+        <h1 class="font-display text-2xl font-bold leading-snug text-[#4B2810] sm:text-4xl sm:leading-tight">
+          Snack ringan, minuman saset, dan mie seduh siap temani santaimu.
+        </h1>
+        <p class="mt-2.5 text-sm leading-relaxed text-[#4B2810] sm:mt-3 sm:text-base">
+          Pilihan snack ringan, kopi saset, Popmie, dan Sedaap Cup yang praktis. Cek daftar menu
+          yang tersedia, pilih pesananmu, lalu bayar pas pakai QRIS dinamis.
+        </p>
 
-        <div class="flex flex-col items-center justify-center">
-          <div class="rounded-2xl border-2 border-[#4B2810] bg-[#FFFDF7] p-4 sm:p-5">
-            <img
-              src="/images/logo/cemal-cemil-logo.png"
-              srcset="/images/logo/cemal-cemil-logo-192.png 192w, /images/logo/cemal-cemil-logo.png 512w"
-              sizes="(max-width: 640px) 160px, 210px"
-              alt="Logo Cemal Cemil"
-              width="210"
-              height="210"
-              fetchpriority="high"
-              class="h-40 w-40 object-contain sm:h-52 sm:w-52"
-            />
-          </div>
+        <div class="mt-5 sm:mt-6">
+          <RouterLink
+            to="/menu"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-6 text-sm font-bold text-white transition-colors hover:bg-[#2F6621] sm:min-h-[48px] sm:text-base"
+          >
+            Pesan Sekarang
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -195,18 +185,12 @@ const bestSellers = computed(() => {
             Bayar Pas Tanpa Ribet Pakai QRIS Dinamis
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-[#5E3B22]">
-            Setelah memilih jajanan di halaman Menu dan mengecek total di halaman Order, sistem
+            Setelah memilih jajanan di halaman Menu dan mengecek total di halaman Keranjang, sistem
             otomatis membuatkan QRIS dinamis sesuai nominal pesananmu. Tinggal scan lewat GoPay,
             OVO, DANA, ShopeePay, atau mobile banking.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-3">
-          <RouterLink
-            to="/order"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#FAF3E3] px-5 text-sm font-bold text-[#4B2810] transition-colors hover:bg-[#F5C742]"
-          >
-            Cek Order
-          </RouterLink>
           <RouterLink
             to="/qris"
             class="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-5 text-sm font-bold text-white transition-colors hover:bg-[#2F6621]"

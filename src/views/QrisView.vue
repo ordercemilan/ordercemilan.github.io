@@ -194,6 +194,22 @@ function finishOrderPayment() {
       class="inline-flex rounded-2xl border-2 border-[#4B2810] bg-[#FAF3E3] p-1"
     >
       <button
+        id="tab-statis"
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'statis'"
+        aria-controls="panel-statis"
+        class="min-h-[44px] rounded-xl px-5 text-sm font-bold transition-colors"
+        :class="
+          activeTab === 'statis'
+            ? 'bg-[#3B7D2A] text-white'
+            : 'text-[#4B2810] hover:bg-white/70'
+        "
+        @click="activeTab = 'statis'"
+      >
+        QRIS Statis
+      </button>
+      <button
         id="tab-dinamis"
         type="button"
         role="tab"
@@ -208,22 +224,6 @@ function finishOrderPayment() {
         @click="activeTab = 'dinamis'"
       >
         QRIS Dinamis
-      </button>
-      <button
-        id="tab-statis"
-        type="button"
-        role="tab"
-        :aria-selected="activeTab === 'statis'"
-        aria-controls="panel-statis"
-        class="min-h-[44px] rounded-xl px-5 text-sm font-bold transition-colors"
-        :class="
-          activeTab === 'statis'
-            ? 'bg-[#3B7D2A] text-white'
-            : 'text-[#4B2810] hover:bg-white/70'
-        "
-        @click="activeTab = 'statis'"
-      >
-        QRIS Statis Asli
       </button>
     </div>
 
@@ -248,7 +248,7 @@ function finishOrderPayment() {
       role="status"
       class="rounded-2xl border-2 border-[#4B2810] bg-[#F5C742] p-4 text-sm font-bold text-[#4B2810]"
     >
-      Terima kasih sudah jajan di Cemal Cemil. Daftar order telah dikosongkan.
+      Terima kasih sudah jajan di Cemal Cemil. Keranjang telah dikosongkan.
     </div>
 
     <!-- TAB 1: DYNAMIC QRIS -->
@@ -264,13 +264,13 @@ function finishOrderPayment() {
         <div v-if="totalItems > 0" class="rounded-xl border-2 border-[#4B2810] bg-[#FAF3E3] p-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-display text-lg font-bold text-[#4B2810]">
-              Dari Daftar Order ({{ totalItems }} item)
+              Dari Keranjang ({{ totalItems }} item)
             </h2>
             <RouterLink
               to="/order"
               class="text-xs font-bold text-[#357325] underline underline-offset-2"
             >
-              Ubah Order
+              Ubah Keranjang
             </RouterLink>
           </div>
 
@@ -298,7 +298,7 @@ function finishOrderPayment() {
               "
               @click="useOrderAmount = true"
             >
-              Pakai Total Order ({{ formatRupiah(totalPrice) }})
+              Pakai Total Keranjang ({{ formatRupiah(totalPrice) }})
             </button>
             <button
               type="button"
@@ -432,7 +432,7 @@ function finishOrderPayment() {
             class="mt-3 min-h-[44px] w-full rounded-xl border-2 border-[#4B2810] bg-[#F5C742] px-4 text-sm font-bold text-[#4B2810] transition-colors hover:bg-[#eab82d]"
             @click="finishOrderPayment"
           >
-            Selesai Bayar &amp; Kosongkan Order
+            Selesai Bayar &amp; Kosongkan Keranjang
           </button>
         </div>
       </section>

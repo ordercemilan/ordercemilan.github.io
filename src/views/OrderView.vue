@@ -32,9 +32,9 @@ function handleClear() {
   <div class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="font-display text-3xl font-bold text-[#4B2810]">Order Pesanan</h1>
+        <h1 class="font-display text-3xl font-bold text-[#4B2810]">Keranjang</h1>
         <p class="mt-1 text-sm text-[#5E3B22]">
-          Periksa kembali jajanan yang dipilih sebelum membuat QRIS dinamis.
+          Periksa kembali jajanan yang dipilih sebelum bayar pakai QRIS.
         </p>
       </div>
       <RouterLink
@@ -51,7 +51,7 @@ function handleClear() {
       v-if="!items.length"
       class="rounded-2xl border-2 border-[#E8DEC8] bg-white px-6 py-12 text-center"
     >
-      <h2 class="font-display text-2xl font-bold text-[#4B2810]">Daftar Order Masih Kosong</h2>
+      <h2 class="font-display text-2xl font-bold text-[#4B2810]">Keranjang Masih Kosong</h2>
       <p class="mx-auto mt-2 max-w-md text-sm text-[#5E3B22]">
         Belum ada snack, minuman saset, atau mie seduh yang dipilih. Buka halaman Menu untuk mulai
         memilih pesanan.
@@ -62,12 +62,6 @@ function handleClear() {
           class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-6 text-sm font-bold text-white transition-colors hover:bg-[#2F6621]"
         >
           Lihat Daftar Menu
-        </RouterLink>
-        <RouterLink
-          to="/qris"
-          class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#FAF3E3] px-5 text-sm font-bold text-[#4B2810] transition-colors hover:bg-[#F5C742]"
-        >
-          Bayar QRIS Nominal Manual
         </RouterLink>
       </div>
     </div>
@@ -187,7 +181,7 @@ function handleClear() {
           class="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-5 text-base font-bold text-white transition-colors hover:bg-[#2F6621]"
           @click="proceedToQris"
         >
-          Buat QRIS Dinamis &amp; Bayar
+          Bayar Sekarang
         </button>
 
         <div class="mt-3">
@@ -197,14 +191,14 @@ function handleClear() {
             class="flex min-h-[44px] w-full items-center justify-center rounded-xl border-2 border-[#D7CBB4] bg-white px-4 text-sm font-bold text-[#6E472B] transition-colors hover:border-[#4B2810] hover:text-[#4B2810]"
             @click="confirmClear = true"
           >
-            Kosongkan Order
+            Kosongkan Keranjang
           </button>
 
           <div
             v-else
             class="rounded-xl border-2 border-[#4B2810] bg-white p-3 text-center"
           >
-            <p class="text-xs font-bold text-[#4B2810]">Hapus semua item di order?</p>
+            <p class="text-xs font-bold text-[#4B2810]">Hapus semua item di keranjang?</p>
             <div class="mt-2 flex gap-2">
               <button
                 type="button"

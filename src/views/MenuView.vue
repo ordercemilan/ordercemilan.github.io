@@ -163,14 +163,14 @@ function resetFilter() {
     <!-- Floating Order Summary Bar when cart has items -->
     <div
       v-if="totalItems > 0"
-      class="sticky bottom-16 z-30 md:bottom-4"
+      class="sticky bottom-24 z-30 md:bottom-4"
     >
       <div
         class="cemil-stamp flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FAF3E3] px-4 py-3 sm:px-5"
       >
         <div>
           <p class="text-xs font-bold text-[#5E3B22]">
-            {{ totalItems }} item di daftar order
+            {{ totalItems }} item di keranjang
           </p>
           <p class="tabular-nums text-lg font-extrabold text-[#4B2810]">
             {{ formatRupiah(totalPrice) }}
@@ -181,7 +181,7 @@ function resetFilter() {
           to="/order"
           class="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-5 text-sm font-bold text-white transition-colors hover:bg-[#2F6621]"
         >
-          Lanjut ke Order
+          Lihat Keranjang
         </RouterLink>
       </div>
     </div>
