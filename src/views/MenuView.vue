@@ -80,7 +80,7 @@ function resetFilter() {
           id="cari-menu"
           v-model="searchQuery"
           type="search"
-          placeholder="Cari Pop Mie, Chitato, kopi..."
+          placeholder="Cari Popmie, Snack Pack, kopi..."
           class="min-h-[44px] w-full rounded-xl border-2 border-[#4B2810] bg-white px-3.5 text-sm text-[#4B2810] placeholder:text-[#8A684F]"
         />
       </div>

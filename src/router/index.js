@@ -4,6 +4,7 @@ import MenuView from '../views/MenuView.vue'
 import PreOrderView from '../views/PreOrderView.vue'
 import OrderView from '../views/OrderView.vue'
 import QrisView from '../views/QrisView.vue'
+import PamfletView from '../views/PamfletView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -19,6 +20,12 @@ const router = createRouter({
       name: 'menu',
       component: MenuView,
       meta: { title: 'Daftar Menu | Cemal Cemil' },
+    },
+    {
+      path: '/pamflet',
+      name: 'pamflet',
+      component: PamfletView,
+      meta: { title: 'Pamflet Menu | Cemal Cemil' },
     },
     {
       path: '/order',
