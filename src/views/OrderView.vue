@@ -7,7 +7,6 @@ import { formatRupiah } from '../core/qris'
 const router = useRouter()
 const {
   items,
-  orderNote,
   totalItems,
   totalPrice,
   addItem,
@@ -135,23 +134,6 @@ function handleClear() {
             </div>
           </div>
         </article>
-
-        <!-- Order Note -->
-        <div class="rounded-2xl border-2 border-[#E8DEC8] bg-white p-4">
-          <label for="catatan-order" class="block text-sm font-bold text-[#4B2810]">
-            Catatan Pesanan (opsional)
-          </label>
-          <p class="mt-0.5 text-xs text-[#5E3B22]">
-            Misal: minta seduh panas, pakai es batu, atau catatan rasa.
-          </p>
-          <textarea
-            id="catatan-order"
-            v-model="orderNote"
-            rows="2"
-            placeholder="Tulis catatan tambahan di sini..."
-            class="mt-2 w-full rounded-xl border-2 border-[#D7CBB4] bg-[#FFFDF7] p-3 text-sm text-[#4B2810] placeholder:text-[#8A684F] focus:border-[#4B2810]"
-          />
-        </div>
       </section>
 
       <!-- Summary Panel -->

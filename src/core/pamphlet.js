@@ -103,19 +103,15 @@ export async function renderPamphletCanvas(canvas, options) {
     // Continue even if logo fails
   }
 
-  // Header typography
+  // Header typography (logo already displays "Cemal Cemil")
   ctx.textAlign = 'left'
   ctx.fillStyle = '#FFFFFF'
-  ctx.font = '700 68px "Fredoka", "Plus Jakarta Sans", sans-serif'
-  ctx.fillText(menuData?.storeName || 'Cemal Cemil', 288, 146)
+  ctx.font = '700 56px "Fredoka", "Plus Jakarta Sans", sans-serif'
+  ctx.fillText('Daftar Menu & Harga', 288, 154)
 
   ctx.fillStyle = '#F5C742'
-  ctx.font = '800 30px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText('DAFTAR MENU & HARGA', 290, 198)
-
-  ctx.fillStyle = '#EBF7E7'
-  ctx.font = '500 23px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText('Snack Ringan  •  Minuman Saset  •  Mie Seduh', 290, 240)
+  ctx.font = '700 26px "Plus Jakarta Sans", sans-serif'
+  ctx.fillText('Snack Ringan  •  Minuman Saset  •  Mie Seduh', 290, 204)
 
   // 4. Menu List grouped by category
   const allItems = (menuData?.items || []).filter(
