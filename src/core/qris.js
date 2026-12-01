@@ -103,6 +103,8 @@ export function parseQris(qrisString) {
   }
 }
 
+export const MAX_QRIS_AMOUNT = 10000000
+
 export function convertStaticToDynamic(staticQris, options = {}) {
   const { amount, feeType = 'none', feeValue = 0 } = options
 
@@ -115,8 +117,29 @@ export function convertStaticToDynamic(staticQris, options = {}) {
   if (!Number.isFinite(numericAmount) || numericAmount < 100) {
     throw new Error('Nominal pembayaran minimal Rp 100.')
   }
-  if (numericAmount > 10000000) {
+  if (numericAmount > MAX_QRIS_AMOUNT) {
     throw new Error('Nominal pembayaran melebihi batas transaksi QRIS Rp 10.000.000.')
+  }
+
+  const rawFee = feeType === 'none' ? 0 : Number(feeValue)
+  if (!Number.isFinite(rawFee) || rawFee < 0) {
+    throw new Error('Nilai biaya tambahan tidak boleh negatif.')
+  }
+  if (feeType === 'percentage' && rawFee > 100) {
+    throw new Error('Persentase biaya tambahan maksimal 100%.')
+  }
+
+  const computedFee =
+    feeType === 'fixed'
+      ? Math.round(rawFee)
+      : feeType === 'percentage'
+        ? Math.round((numericAmount * rawFee) / 100)
+        : 0
+
+  if (numericAmount + computedFee > MAX_QRIS_AMOUNT) {
+    throw new Error(
+      'Total pembayaran termasuk biaya tambahan melebihi batas transaksi QRIS Rp 10.000.000.'
+    )
   }
 
   const trimmed = staticQris.trim()

@@ -92,6 +92,12 @@ watch(
   { immediate: true }
 )
 
+watch(feeType, (val) => {
+  if (val === 'none') {
+    feeValue.value = ''
+  }
+})
+
 watch(totalPrice, (val) => {
   if (val > 0 && useOrderAmount.value) {
     manualAmount.value = String(val)
@@ -359,7 +365,7 @@ function finishOrderPayment() {
               v-model="feeValue"
               type="number"
               min="0"
-              :max="feeType === 'percentage' ? 100 : 100000"
+              :max="feeType === 'percentage' ? 100 : Math.max(0, 10000000 - effectiveAmount)"
               :placeholder="feeType === 'percentage' ? 'Contoh: 5' : 'Contoh: 1000'"
               aria-label="Nilai biaya tambahan"
               class="tabular-nums min-h-[44px] rounded-xl border-2 border-[#4B2810] bg-[#FFFDF7] px-3 text-sm font-bold text-[#4B2810]"
@@ -374,21 +380,13 @@ function finishOrderPayment() {
 
       <!-- Right: Rendered Dynamic QRIS -->
       <section class="cemil-stamp rounded-2xl bg-white p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#E8DEC8] pb-3">
-          <div>
-            <p class="font-display text-xl font-bold text-[#4B2810]">
-              {{ parsedDynamic?.merchantName || qrisData.merchantName }}
-            </p>
-            <p class="text-xs font-semibold text-[#5E3B22]">
-              NMID: {{ parsedDynamic?.nmid || qrisData.nmid }}
-            </p>
-          </div>
-          <span
-            v-if="parsedDynamic?.valid"
-            class="rounded-lg border-2 border-[#4B2810] bg-[#F5C742] px-2.5 py-1 text-xs font-bold text-[#4B2810]"
-          >
-            QRIS Dinamis Valid
-          </span>
+        <div class="border-b-2 border-[#E8DEC8] pb-3">
+          <p class="font-display text-xl font-bold text-[#4B2810]">
+            {{ parsedDynamic?.merchantName || qrisData.merchantName }}
+          </p>
+          <p class="text-xs font-semibold text-[#5E3B22]">
+            NMID: {{ parsedDynamic?.nmid || qrisData.nmid }}
+          </p>
         </div>
 
         <div v-if="generationError" class="my-6 rounded-xl border-2 border-[#4B2810] bg-[#FAF3E3] p-4 text-sm font-semibold text-[#4B2810]">
@@ -424,7 +422,7 @@ function finishOrderPayment() {
               class="min-h-[44px] w-full rounded-xl border-2 border-[#4B2810] bg-[#3B7D2A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#2F6621]"
               @click="downloadDynamicPng"
             >
-              Download QRIS (PNG)
+              Download QRIS
             </button>
           </div>
 
