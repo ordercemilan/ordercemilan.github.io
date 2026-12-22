@@ -1,7 +1,7 @@
 {
   "storeName": "Cemal Cemil",
   "tagline": "Snack ringan, minuman saset, dan mie seduh siap temani santaimu.",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-22",
   "categories": [
     {
       "id": "snack",
@@ -11,7 +11,7 @@
     {
       "id": "minuman",
       "name": "Minuman Saset",
-      "description": "Kopi saset siap seduh panas atau dingin."
+      "description": "Kopi dan teh saset siap seduh panas atau dingin."
     },
     {
       "id": "mie",
@@ -77,6 +77,42 @@
       "description": "Kopi saset Indocafe praktis siap seduh panas atau dingin.",
       "image": "./images/menu/minuman-kopi.svg",
       "bestSeller": true,
+      "promoLabel": "",
+      "available": true
+    },
+    {
+      "id": "minuman-kopi-liong-bulan",
+      "name": "Kopi Liong Bulan",
+      "category": "minuman",
+      "price": 4000,
+      "unit": "1 saset (seduh)",
+      "description": "Kopi hitam saset Liong Bulan hangat siap seduh.",
+      "image": "./images/menu/minuman-kopi.svg",
+      "bestSeller": false,
+      "promoLabel": "",
+      "available": true
+    },
+    {
+      "id": "minuman-kopi-abc-susu",
+      "name": "Kopi ABC Kopi Susu",
+      "category": "minuman",
+      "price": 5000,
+      "unit": "1 saset (seduh)",
+      "description": "Kopi susu saset ABC praktis siap seduh panas atau dingin.",
+      "image": "./images/menu/minuman-kopi.svg",
+      "bestSeller": false,
+      "promoLabel": "",
+      "available": true
+    },
+    {
+      "id": "minuman-teh-tarik-maxtea",
+      "name": "Teh Tarik MaxTea",
+      "category": "minuman",
+      "price": 6000,
+      "unit": "1 saset (seduh)",
+      "description": "Teh tarik saset MaxTea creamy siap seduh panas atau dingin.",
+      "image": "./images/menu/minuman-segar.svg",
+      "bestSeller": false,
       "promoLabel": "",
       "available": true
     }
