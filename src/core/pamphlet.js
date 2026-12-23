@@ -22,12 +22,29 @@ function loadImage(src) {
   })
 }
 
-async function createQrCanvas(text, size) {
+function wrapTextLines(ctx, text, maxWidth) {
+  const words = text.split(/\s+/)
+  const lines = []
+  let current = ''
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word
+    if (ctx.measureText(candidate).width <= maxWidth) {
+      current = candidate
+    } else {
+      if (current) lines.push(current)
+      current = word
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
+async function createQrCanvas(text, size, errorCorrectionLevel = 'M') {
   const canvas = document.createElement('canvas')
   await QRCode.toCanvas(canvas, text, {
     width: size,
     margin: 2,
-    errorCorrectionLevel: 'M',
+    errorCorrectionLevel,
     color: {
       dark: '#000000',
       light: '#FFFFFF',
@@ -87,8 +104,9 @@ export async function renderPamphletCanvas(canvas, options) {
   ctx.restore()
 
   // 3. Logo inside white badge in header
+  let logoImg = null
   try {
-    const logoImg = await loadImage('./images/logo/cemal-cemil-logo.png')
+    logoImg = await loadImage('./images/logo/cemal-cemil-logo.png')
     ctx.save()
     ctx.beginPath()
     ctx.arc(164, 154, 92, 0, Math.PI * 2)
@@ -126,8 +144,9 @@ export async function renderPamphletCanvas(canvas, options) {
 
   const listX = 68
   const listW = W - 136
-  let cursorY = 332
-  const maxMenuBottom = 975
+  const startY = 322
+  const maxMenuBottom = 896
+  const availableH = maxMenuBottom - startY
 
   if (categories.length === 0) {
     ctx.fillStyle = '#5E3B22'
@@ -135,11 +154,33 @@ export async function renderPamphletCanvas(canvas, options) {
     ctx.textAlign = 'center'
     ctx.fillText('Belum ada menu tersedia.', W / 2, 560)
   } else {
-    for (const cat of categories) {
-      if (cursorY > maxMenuBottom - 90) break
+    const totalCategories = categories.length
+    const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0)
+
+    // Auto-scale vertical spacing and font sizes so all categories & items fit above the QR section
+    const baseTotalH =
+      totalCategories * 92 + totalItems * 60 + Math.max(0, totalCategories - 1) * 20
+    const scale = Math.min(1, Math.max(0.52, availableH / Math.max(1, baseTotalH)))
+    const fontScale = 0.35 + 0.65 * scale
+
+    const catPillH = Math.max(30, Math.round(50 * scale))
+    const catFontSize = Math.max(18, Math.round(28 * fontScale))
+    const itemFontSize = Math.max(18, Math.round(29 * fontScale))
+    const priceFontSize = Math.max(19, Math.round(30 * fontScale))
+    const badgeFontSize = Math.max(12, Math.round(17 * fontScale))
+    const badgeH = Math.max(20, Math.round(28 * fontScale))
+    const catHeaderStep = Math.max(Math.round(92 * scale), catPillH + itemFontSize + 8)
+    const itemStep = Math.max(Math.round(60 * scale), itemFontSize + 14)
+    const catGap = Math.max(10, Math.round(20 * scale))
+
+    let cursorY = startY
+
+    for (let catIdx = 0; catIdx < categories.length; catIdx++) {
+      const cat = categories[catIdx]
+      if (cursorY + catPillH > maxMenuBottom) break
 
       // Category pill header
-      roundRectPath(ctx, listX, cursorY, listW, 50, 14)
+      roundRectPath(ctx, listX, cursorY, listW, catPillH, Math.round(14 * scale))
       ctx.fillStyle = '#FAF3E3'
       ctx.fill()
       ctx.lineWidth = 3
@@ -147,17 +188,24 @@ export async function renderPamphletCanvas(canvas, options) {
       ctx.stroke()
 
       // Left accent tag
-      roundRectPath(ctx, listX + 12, cursorY + 9, 14, 32, 6)
+      roundRectPath(
+        ctx,
+        listX + 12,
+        cursorY + Math.round(catPillH * 0.18),
+        14,
+        Math.round(catPillH * 0.64),
+        6
+      )
       ctx.fillStyle = '#3B7D2A'
       ctx.fill()
 
       ctx.textAlign = 'left'
       ctx.fillStyle = '#4B2810'
-      ctx.font = '700 28px "Fredoka", "Plus Jakarta Sans", sans-serif'
-      ctx.fillText(cat.name, listX + 40, cursorY + 35)
+      ctx.font = `700 ${catFontSize}px "Fredoka", "Plus Jakarta Sans", sans-serif`
+      ctx.fillText(cat.name, listX + 40, cursorY + Math.round(catPillH * 0.7))
 
-      // Generous breathing room below category pill before first item
-      cursorY += 96
+      // Breathing room below category pill before first item
+      cursorY += catHeaderStep
 
       for (const item of cat.items) {
         if (cursorY > maxMenuBottom) break
@@ -167,7 +215,7 @@ export async function renderPamphletCanvas(canvas, options) {
         // Item name
         ctx.textAlign = 'left'
         ctx.fillStyle = '#4B2810'
-        ctx.font = '700 29px "Plus Jakarta Sans", sans-serif'
+        ctx.font = `700 ${itemFontSize}px "Plus Jakarta Sans", sans-serif`
         ctx.fillText(item.name, listX + 16, cursorY)
         const nameWidth = ctx.measureText(item.name).width
 
@@ -175,25 +223,26 @@ export async function renderPamphletCanvas(canvas, options) {
         let badgeEnd = listX + 16 + nameWidth
         const label = item.promoLabel || (item.bestSeller ? 'Best Seller' : '')
         if (label) {
-          ctx.font = '800 17px "Plus Jakarta Sans", sans-serif'
+          ctx.font = `800 ${badgeFontSize}px "Plus Jakarta Sans", sans-serif`
           const bTextW = ctx.measureText(label).width
           const bx = badgeEnd + 14
-          const bw = bTextW + 22
-          roundRectPath(ctx, bx, cursorY - 24, bw, 28, 8)
+          const bw = bTextW + 20
+          const badgeY = cursorY - Math.round(badgeH * 0.85)
+          roundRectPath(ctx, bx, badgeY, bw, badgeH, 8)
           ctx.fillStyle = '#F5C742'
           ctx.fill()
           ctx.lineWidth = 2
           ctx.strokeStyle = '#4B2810'
           ctx.stroke()
           ctx.fillStyle = '#4B2810'
-          ctx.fillText(label, bx + 11, cursorY - 4)
+          ctx.fillText(label, bx + 10, badgeY + Math.round(badgeH * 0.72))
           badgeEnd = bx + bw
         }
 
         // Price right-aligned
         ctx.textAlign = 'right'
         ctx.fillStyle = '#4B2810'
-        ctx.font = '800 30px "Plus Jakarta Sans", sans-serif'
+        ctx.font = `800 ${priceFontSize}px "Plus Jakarta Sans", sans-serif`
         ctx.fillText(priceStr, listX + listW - 16, cursorY)
         const priceWidth = ctx.measureText(priceStr).width
 
@@ -204,23 +253,54 @@ export async function renderPamphletCanvas(canvas, options) {
           ctx.save()
           ctx.beginPath()
           ctx.setLineDash([4, 8])
-          ctx.moveTo(dotStart, cursorY - 8)
-          ctx.lineTo(dotEnd, cursorY - 8)
+          ctx.moveTo(dotStart, cursorY - Math.round(itemFontSize * 0.28))
+          ctx.lineTo(dotEnd, cursorY - Math.round(itemFontSize * 0.28))
           ctx.strokeStyle = '#C7B596'
           ctx.lineWidth = 3
           ctx.stroke()
           ctx.restore()
         }
 
-        cursorY += 62
+        cursorY += itemStep
       }
 
-      cursorY += 22
+      if (catIdx < categories.length - 1) {
+        cursorY += catGap
+      }
     }
   }
 
-  // 5. Divider line before QR section
-  const qrSectionTop = 1004
+  // 5. Info callout block below menu list
+  const infoBoxY = 910
+  const infoBoxH = 82
+  roundRectPath(ctx, listX, infoBoxY, listW, infoBoxH, 16)
+  ctx.fillStyle = '#FFF8DF'
+  ctx.fill()
+  ctx.lineWidth = 3
+  ctx.strokeStyle = '#4B2810'
+  ctx.stroke()
+
+  roundRectPath(ctx, listX + 14, infoBoxY + 14, 10, infoBoxH - 28, 5)
+  ctx.fillStyle = '#F5C742'
+  ctx.fill()
+
+  const noticeText =
+    'Jika makanan/minuman tidak ada di daftar menu, silakan scan QR code menu di bawah ini menggunakan handphone atau buka link untuk melihat harga menu.'
+  ctx.textAlign = 'left'
+  ctx.fillStyle = '#4B2810'
+  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif'
+  const noticeX = listX + 38
+  const noticeMaxW = listW - 56
+  const noticeLines = wrapTextLines(ctx, noticeText, noticeMaxW)
+  const lineHeight = 27
+  const firstLineY =
+    infoBoxY + Math.round((infoBoxH - (noticeLines.length - 1) * lineHeight) / 2) + 7
+  noticeLines.forEach((line, idx) => {
+    ctx.fillText(line, noticeX, firstLineY + idx * lineHeight)
+  })
+
+  // 6. Divider line before QR section
+  const qrSectionTop = 1014
   ctx.beginPath()
   ctx.moveTo(68, qrSectionTop)
   ctx.lineTo(W - 68, qrSectionTop)
@@ -228,9 +308,9 @@ export async function renderPamphletCanvas(canvas, options) {
   ctx.lineWidth = 4
   ctx.stroke()
 
-  // 6. QR Section (Scan Menu + Optional QRIS Pembayaran)
-  const cardY = qrSectionTop + 26
-  const cardH = 416
+  // 7. QR Section (Scan Menu + Optional QRIS Pembayaran)
+  const cardY = qrSectionTop + 22
+  const cardH = 408
   const cleanUrl = (menuUrl || 'https://ordercemilan.github.io/').trim()
   const displayUrl = cleanUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')
 
@@ -250,6 +330,8 @@ export async function renderPamphletCanvas(canvas, options) {
       headerText: '#FFFFFF',
       title: 'SCAN MENU',
       qrValue: cleanUrl,
+      qrSize: 248,
+      centerLogo: logoImg,
       captionLine1: 'Lihat menu & pesan langsung',
       captionLine2: displayUrl,
     })
@@ -264,23 +346,35 @@ export async function renderPamphletCanvas(canvas, options) {
       headerText: '#4B2810',
       title: 'BAYAR QRIS',
       qrValue: qrisData.staticQrisString,
+      qrSize: 248,
       captionLine1: qrisData.merchantName || 'CEMAL CEMIL',
       captionLine2: qrisData.nmid ? `NMID: ${qrisData.nmid}` : 'QRIS Nasional',
     })
   } else {
-    // Centered Single Card: SCAN MENU
-    const cardW = 540
+    // Subtle decorative Cemal Cemil logo watermark overlay in bottom-right area
+    if (logoImg) {
+      ctx.save()
+      roundRectPath(ctx, 28, 28, W - 56, H - 56, 32)
+      ctx.clip()
+      ctx.globalAlpha = 0.14
+      ctx.drawImage(logoImg, W - 268, H - 296, 260, 260)
+      ctx.restore()
+    }
+
+    // Centered Single Card: SCAN MENU (compact width proportional to QR)
+    const cardW = 396
     const cardX = (W - cardW) / 2
     await drawQrCard(ctx, {
       x: cardX,
       y: cardY,
       w: cardW,
-      h: cardH,
+      h: 400,
       headerBg: '#3B7D2A',
       headerText: '#FFFFFF',
       title: 'SCAN MENU',
       qrValue: cleanUrl,
-      captionLine1: 'Scan untuk melihat daftar menu & order online',
+      qrSize: 264,
+      centerLogo: logoImg,
       captionLine2: displayUrl,
     })
   }
@@ -299,7 +393,20 @@ export async function renderPamphletCanvas(canvas, options) {
 }
 
 async function drawQrCard(ctx, cfg) {
-  const { x, y, w, h, headerBg, headerText, title, qrValue, captionLine1, captionLine2 } = cfg
+  const {
+    x,
+    y,
+    w,
+    h,
+    headerBg,
+    headerText,
+    title,
+    qrValue,
+    qrSize = 248,
+    centerLogo = null,
+    captionLine1,
+    captionLine2,
+  } = cfg
 
   // Card container
   roundRectPath(ctx, x, y, w, h, 24)
@@ -325,18 +432,44 @@ async function drawQrCard(ctx, cfg) {
   ctx.fillText(title, x + w / 2, y + 43)
 
   // QR Code centered
-  const qrSize = 248
-  const qrCanvas = await createQrCanvas(qrValue, qrSize)
+  const qrCanvas = await createQrCanvas(qrValue, qrSize, centerLogo ? 'H' : 'M')
   const qrX = x + (w - qrSize) / 2
-  const qrY = y + 84
+  const qrY = y + 76
   ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize)
 
-  // Captions
-  ctx.fillStyle = '#4B2810'
-  ctx.font = '700 21px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText(captionLine1, x + w / 2, y + h - 46)
+  // Optional Cemal Cemil circular logo overlay in center of QR
+  if (centerLogo) {
+    const cx = qrX + qrSize / 2
+    const cy = qrY + qrSize / 2
+    const badgeRadius = Math.round(qrSize * 0.115)
+    const imgSize = Math.round(badgeRadius * 1.72)
 
-  ctx.fillStyle = '#5E3B22'
-  ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText(captionLine2, x + w / 2, y + h - 18)
+    ctx.save()
+    ctx.beginPath()
+    ctx.arc(cx, cy, badgeRadius, 0, Math.PI * 2)
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fill()
+    ctx.lineWidth = 3
+    ctx.strokeStyle = '#4B2810'
+    ctx.stroke()
+    ctx.drawImage(centerLogo, cx - imgSize / 2, cy - imgSize / 2, imgSize, imgSize)
+    ctx.restore()
+  }
+
+  // Captions
+  if (captionLine1) {
+    ctx.fillStyle = '#4B2810'
+    ctx.font = '700 21px "Plus Jakarta Sans", sans-serif'
+    ctx.fillText(captionLine1, x + w / 2, y + h - 48)
+
+    if (captionLine2) {
+      ctx.fillStyle = '#5E3B22'
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'
+      ctx.fillText(captionLine2, x + w / 2, y + h - 20)
+    }
+  } else if (captionLine2) {
+    ctx.fillStyle = '#4B2810'
+    ctx.font = '700 21px "Plus Jakarta Sans", sans-serif'
+    ctx.fillText(captionLine2, x + w / 2, qrY + qrSize + 32)
+  }
 }
